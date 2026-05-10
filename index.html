@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COOPEFA — Cooperativa Escolar EFA Espíritu Santo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde:       #2d6a4f;
+      --verde-claro: #52b788;
+      --verde-suave: #d8f3dc;
+      --crema:       #faf7f2;
+      --gris:        #f4f1ec;
+      --texto:       #1c2b1e;
+      --texto-suave: #5a6b5c;
+      --blanco:      #ffffff;
+      --borde:       #dde8df;
+      --nav-h:       68px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--blanco);
+      border-bottom: 1px solid var(--borde);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; z-index: 1000;
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.07); }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon {
+      width: 36px; height: 36px; background: var(--verde);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .logo-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .logo-icon svg { width: 20px; height: 20px; fill: white; }
+    .logo-text { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; color: var(--verde); }
+    .nav-links { list-style: none; display: flex; gap: 2rem; }
+    .nav-links a {
+      text-decoration: none; font-size: .88rem; font-weight: 600;
+      letter-spacing: .04em; text-transform: uppercase;
+      color: var(--texto-suave); transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--verde); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--texto); border-radius: 2px; transition: .3s; }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+      background: linear-gradient(155deg, #e8f5e9 0%, var(--crema) 55%);
+      display: flex; align-items: center; position: relative; overflow: hidden;
+    }
+    #inicio::before {
+      content: ''; position: absolute; right: -80px; top: -80px;
+      width: 550px; height: 550px;
+      background: radial-gradient(circle, #b7e4c7 0%, transparent 70%);
+      opacity: .35;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 80px 5%;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-image {
+      width: 220px; height: 220px;
+      border-radius: 16px; overflow: hidden;
+      justify-self: end;
+    }
+    .hero-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .hero-tag {
+      display: inline-block; background: var(--verde-suave); color: var(--verde);
+      font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 100px; margin-bottom: 1.5rem;
+    }
+    .hero-inner h1 {
+      font-family: 'Lora', serif; font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 600; line-height: 1.15; color: var(--texto); margin-bottom: 1.2rem;
+    }
+    .hero-inner h1 em { font-style: italic; color: var(--verde); }
+    .hero-inner p { font-size: 1.05rem; color: var(--texto-suave); max-width: 540px; margin-bottom: 2.5rem; }
+    .btn-primary {
+      display: inline-block; background: var(--verde); color: white;
+      text-decoration: none; padding: 13px 32px; border-radius: 6px;
+      font-weight: 600; font-size: .95rem; transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: #235c42; transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-block; border: 1.5px solid var(--verde); color: var(--verde);
+      text-decoration: none; padding: 12px 28px; border-radius: 6px;
+      font-weight: 600; font-size: .95rem; margin-left: 12px; transition: background .2s;
+    }
+    .btn-outline:hover { background: var(--verde-suave); }
+
+    /* ── SECCIONES ── */
+    section { padding: 90px 5%; }
+    .section-label {
+      display: block; font-size: .78rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--verde-claro); margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Lora', serif; font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-weight: 600; color: var(--texto); line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-sub { font-size: 1.05rem; color: var(--texto-suave); max-width: 580px; }
+    .divider { width: 48px; height: 3px; background: var(--verde-claro); border-radius: 2px; margin: 1.2rem 0 2.5rem; }
+
+    /* ── QUIÉNES SOMOS ── */
+    #nosotros { background: var(--blanco); }
+    .nosotros-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .nosotros-img { border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; background: var(--gris); }
+    .nosotros-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+    .stat { padding: 1.1rem; background: var(--gris); border-radius: 10px; border-left: 3px solid var(--verde-claro); }
+    .stat-num { font-family: 'Lora', serif; font-size: 1.4rem; font-weight: 600; color: var(--verde); line-height: 1.2; }
+    .stat-desc { font-size: .83rem; color: var(--texto-suave); margin-top: 2px; }
+
+    /* ── GALERÍA / MARCA ── */
+    #galeria { background: var(--crema); }
+    .galeria-header { max-width: 1100px; margin: 0 auto 3rem; }
+    .galeria-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 14px; max-width: 1100px; margin: 0 auto;
+    }
+    .galeria-item {
+      border-radius: 10px; overflow: hidden; aspect-ratio: 4/3;
+      background: var(--gris); position: relative; cursor: pointer;
+    }
+    .galeria-item.featured { grid-column: span 2; aspect-ratio: 16/7; }
+    .galeria-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; display: block; }
+    .galeria-item:hover img { transform: scale(1.04); }
+    .galeria-overlay {
+      position: absolute; inset: 0;
+      background: rgba(45,106,79,.45);
+      opacity: 0; display: flex; align-items: center; justify-content: center; transition: opacity .3s;
+    }
+    .galeria-item:hover .galeria-overlay { opacity: 1; }
+    .galeria-overlay svg { width: 36px; height: 36px; fill: white; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.87); z-index: 9999;
+      align-items: center; justify-content: center;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 8px; object-fit: contain; }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      background: none; border: none; color: white; font-size: 2.2rem; cursor: pointer; line-height: 1;
+    }
+
+    /* ── VIDEOS ── */
+    #videos { background: var(--blanco); }
+    .videos-header { max-width: 1100px; margin: 0 auto 3rem; }
+    .video-hero-wrap {
+      max-width: 1100px; margin: 0 auto 3rem;
+      border-radius: 14px; overflow: hidden; aspect-ratio: 16/9;
+      box-shadow: 0 12px 40px rgba(0,0,0,.12); background: #000;
+    }
+    .video-hero-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+    .videos-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .video-card {
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--borde); background: var(--blanco);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .video-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.1); transform: translateY(-3px); }
+    .video-thumb { position: relative; aspect-ratio: 16/9; background: #000; }
+    .video-thumb iframe { width: 100%; height: 100%; display: block; border: none; }
+    .video-info { padding: 1rem 1.2rem 1.2rem; }
+    .video-label { font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--verde-claro); margin-bottom: .3rem; }
+    .video-info h3 { font-family: 'Lora', serif; font-size: 1.05rem; color: var(--texto); line-height: 1.3; margin-bottom: .4rem; }
+    .video-info p { font-size: .88rem; color: var(--texto-suave); }
+
+    /* ── CONTACTO ── */
+    #contacto { background: var(--crema); }
+    .contacto-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; max-width: 1100px; margin: 0 auto; align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .info-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--verde-suave); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .info-icon svg { width: 22px; height: 22px; fill: var(--verde); }
+    .info-text strong { display: block; font-size: .9rem; margin-bottom: .1rem; }
+    .info-text span { font-size: .9rem; color: var(--texto-suave); }
+    .social-section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--borde); }
+    .social-section p { font-size: .83rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--texto-suave); margin-bottom: 1rem; }
+    .social-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .social-link {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border: 1.5px solid var(--borde); border-radius: 100px;
+      text-decoration: none; font-size: .88rem; font-weight: 600;
+      color: var(--texto); background: var(--blanco); transition: border-color .2s, color .2s, background .2s;
+    }
+    .social-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .social-link:hover { border-color: var(--verde); color: var(--verde); background: var(--verde-suave); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--texto); color: #a8b8aa; padding: 2.2rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; font-size: .88rem;
+    }
+    .footer-logo { font-family: 'Lora', serif; color: white; font-weight: 600; font-size: 1.1rem; }
+    footer a { color: #a8b8aa; text-decoration: none; }
+    footer a:hover { color: var(--verde-claro); }
+
+    /* ── ANIMACIONES ── */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+
+    /* Tablet grande: 900px */
+    @media (max-width: 900px) {
+      .nosotros-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nosotros-img { order: -1; max-width: 520px; width: 100%; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .galeria-grid { grid-template-columns: 1fr 1fr; }
+      .galeria-item.featured { grid-column: span 2; aspect-ratio: 16/8; }
+      .contacto-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* Tablet: 768px */
+    @media (max-width: 768px) {
+      :root { --nav-h: 60px; }
+      body { font-size: 16px; }
+
+      /* Nav mobile */
+      .nav-links {
+        display: none; flex-direction: column;
+        position: absolute; top: var(--nav-h); left: 0; right: 0;
+        background: var(--blanco); padding: 1.2rem 5%;
+        border-bottom: 1px solid var(--borde); gap: .8rem;
+        box-shadow: 0 8px 24px rgba(0,0,0,.07);
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+
+      /* Hero en columna */
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 60px 5% 50px;
+        gap: 2rem;
+        justify-items: start;
+      }
+      .hero-image {
+        width: 150px; height: 150px;
+        justify-self: center;
+        order: -1;
+      }
+      .hero-inner h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); }
+      .hero-inner p { font-size: 1rem; }
+      .btn-primary, .btn-outline { padding: 11px 24px; font-size: .9rem; }
+      .btn-outline { margin-left: 8px; }
+
+      /* Secciones */
+      section { padding: 60px 5%; }
+
+      /* Galería 2 cols */
+      .galeria-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .galeria-item.featured { grid-column: span 2; aspect-ratio: 16/7; }
+
+      /* Videos */
+      .videos-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Móvil: 480px */
+    @media (max-width: 480px) {
+      body { font-size: 15px; }
+
+      nav { padding: 0 4%; }
+      .logo-text { font-size: 1rem; }
+
+      /* Hero */
+      .hero-inner { padding: 48px 4% 44px; }
+      .hero-tag { font-size: .72rem; padding: 4px 11px; }
+      .hero-image { width: 120px; height: 120px; }
+      .btn-primary, .btn-outline {
+        display: block; text-align: center;
+        width: 100%; margin-left: 0; margin-bottom: 10px;
+      }
+
+      /* Secciones */
+      section { padding: 50px 4%; }
+
+      /* Stats en 1 col */
+      .stats-row { grid-template-columns: 1fr; gap: .8rem; }
+      .stat-num { font-size: 1.25rem; }
+
+      /* Galería en 1 col */
+      .galeria-grid { grid-template-columns: 1fr; gap: 10px; }
+      .galeria-item.featured { grid-column: span 1; aspect-ratio: 4/3; }
+
+      /* Footer en columna centrada */
+      footer { flex-direction: column; text-align: center; gap: .6rem; }
+    }
+
+    /* Móvil muy pequeño: 360px */
+    @media (max-width: 360px) {
+      .hero-inner h1 { font-size: 1.7rem; }
+      .section-title { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav id="navbar">
+    <a href="#inicio" class="logo">
+      <div class="logo-icon">
+        <img src="./scr/logo.png" alt="COOPEFA">
+      </div>
+      <span class="logo-text">COOPEFA</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#nosotros">Quiénes somos</a></li>
+      <li><a href="#marca">Nuestra marca</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="inicio">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-tag">Cooperativa Escolar · EFA Espíritu Santo 0804 · El Soberbio, Misiones</span>
+        <h1>De la tierra al aprendizaje,<br><em>del aula a la comunidad</em></h1>
+        <p>
+          Somos COOPEFA, la cooperativa escolar de la EFA "Espíritu Santo".
+          Producimos alimentos orgánicos y elaborados artesanales, formando jóvenes
+          comprometidos con el desarrollo rural de El Soberbio.
+        </p>
+        <a href="#nosotros" class="btn-primary">Conocenos</a>
+        <a href="#contacto" class="btn-outline">Contacto</a>
+      </div>
+      <div class="hero-image">
+        <img src="./scr/logo.png" alt="Nuestro trabajo">
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ QUIÉNES SOMOS ═══ -->
+  <section id="nosotros">
+    <div class="nosotros-grid">
+      <div class="reveal">
+        <span class="section-label">Quiénes somos</span>
+        <h2 class="section-title">Una cooperativa con raíces en la selva misionera</h2>
+        <div class="divider"></div>
+        <p style="color: var(--texto-suave); margin-bottom: 1rem;">
+          La Cooperativa Escolar de la EFA Espíritu Santo, en El Soberbio, Misiones, es parte de un proyecto educativo que une aprendizaje, trabajo y compromiso con la comunidad. Integrada por estudiantes, docentes y familias, impulsa la producción de alimentos orgánicos y elaborados artesanales destinados al consumo institucional y a la comunidad local.
+        </p>
+        <p style="color: var(--texto-suave);">
+          Nuestro trabajo se basa en prácticas sustentables, el valor del esfuerzo compartido y la formación de jóvenes comprometidos con el desarrollo rural. Cada producto que elaboramos refleja el aprendizaje cotidiano, el cuidado de la tierra y el espíritu cooperativo que fortalece nuestra identidad.
+        </p>
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-num">Productos frescos</div>
+            <div class="stat-desc">Cosechados para la venta</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">EFA 0804</div>
+            <div class="stat-desc">Nuestra institución</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">100% orgánicos</div>
+            <div class="stat-desc">Producción orgánica sin químicos</div>
+          </div>
+        </div>
+      </div>
+      <div class="nosotros-img reveal">
+        <img src="./scr/1.jpg" alt="Nuestro trabajo">
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ NUESTRA MARCA ═══ -->
+  <section id="marca">
+    <div class="galeria-header reveal">
+      <span class="section-label">Nuestra marca</span>
+      <h2 class="section-title">Sabores del Moconá</h2>
+      <div class="divider"></div>
+      <p class="section-sub">
+        Una marca nacida del trabajo cooperativo, la producción local y el aprendizaje compartido en la EFA Espíritu Santo.
+      </p>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-item featured reveal" onclick="openLightbox(this)">
+        <img src="./scr/2.jpg" alt="Sabores del Moconá">
+        <div class="galeria-overlay">
+          <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
+      </div>
+      <div class="reveal" style="display:flex; align-items:center;">
+        <div>
+          <p style="color: var(--texto-suave); margin-bottom: 1rem;">
+            Sabores del Moconá es la expresión de nuestra identidad productiva. Reúne el trabajo de estudiantes, docentes y familias en torno a una propuesta que une educación, producción y compromiso con la comunidad.
+          </p>
+          <p style="color: var(--texto-suave);">
+            Cada producto refleja el valor del esfuerzo compartido, el cuidado de la tierra y las raíces de El Soberbio, Misiones.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALERÍA ═══ -->
+  <section id="galeria">
+    <div class="galeria-header reveal">
+      <span class="section-label">Galería</span>
+      <h2 class="section-title">Nuestro trabajo en imágenes</h2>
+      <div class="divider"></div>
+      <p class="section-sub">
+        Un recorrido visual por las actividades, la producción y el trabajo compartido de la cooperativa escolar.
+      </p>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-item featured reveal" onclick="openLightbox(this)">
+        <img src="./scr/21.jpg" alt="Nuestro trabajo">
+        <div class="galeria-overlay"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+      <div class="galeria-item reveal" onclick="openLightbox(this)">
+        <img src="./scr/3.jpg" alt="Nuestro trabajo">
+        <div class="galeria-overlay"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+      <div class="galeria-item reveal" onclick="openLightbox(this)">
+        <img src="./scr/4.jpg" alt="Nuestro trabajo">
+        <div class="galeria-overlay"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+      <div class="galeria-item reveal" onclick="openLightbox(this)">
+        <img src="./scr/5.jpg" alt="Nuestro trabajo">
+        <div class="galeria-overlay"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+      <div class="galeria-item reveal" onclick="openLightbox(this)">
+        <img src="./scr/6.jpg" alt="Nuestro trabajo">
+        <div class="galeria-overlay"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+      <div class="galeria-item reveal" onclick="openLightbox(this)">
+        <img src="./scr/7.jpg" alt="Nuestro trabajo">
+        <div class="galeria-overlay"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+      <div class="galeria-item reveal" onclick="openLightbox(this)">
+        <img src="./scr/8.jpg" alt="Nuestro trabajo">
+        <div class="galeria-overlay"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+      <div class="galeria-item reveal" onclick="openLightbox(this)">
+        <img src="./scr/9.jpg" alt="Nuestro trabajo">
+        <div class="galeria-overlay"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <img src="" alt="Foto ampliada" id="lightboxImg">
+  </div>
+
+  <!-- ═══ VIDEOS ═══ -->
+  <section id="videos">
+    <div class="videos-header reveal">
+      <span class="section-label">Videos</span>
+      <h2 class="section-title">Entrevistas y novedades</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Cobertura de medios, entrevistas a estudiantes y docentes, y actividades de COOPEFA en El Soberbio y Misiones.</p>
+    </div>
+    <div class="video-hero-wrap reveal">
+      <iframe
+        src="https://www.youtube.com/embed/SbSDlptuOkg"
+        title="Video principal COOPEFA"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="videos-grid">
+      <div class="video-card reveal">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/NGk4WZ-pXzI?si=usNvxACPlnvzKxnf" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-label">Entrevista</div>
+          <h3>Entrevista</h3>
+          <p>#TuCiudadNuestraCasa: Visitamos la Cooperativa de la EFA Espíritu Santo</p>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/3QfDdIw4Jzw?si=wB_zr3eq4ChF0V8c" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-label">Cobertura</div>
+          <h3>Entrevistas</h3>
+          <p>Entrevista al Director de Estudios de la EFA Espíritu Santo | Cristian Zovich</p>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/EOtEyY1Slz8?si=drqwp-W1gd5wtzuf" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-label">Actividades</div>
+          <h3>Entrevista</h3>
+          <p>Destacaron a la feria escolar de la EFA Espíritu Santo por potenciar aprendizajes y emprendimientos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACTO ═══ -->
+  <section id="contacto">
+    <div class="contacto-grid">
+      <div class="reveal">
+        <span class="section-label">Contacto</span>
+        <div class="social-section">
+          <p>Seguinos en redes</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/coopefaespiritusanto/" target="_blank" rel="noopener" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              Facebook
+            </a>
+            <a href="https://www.instagram.com/coopefaespiritusanto0804/" target="_blank" rel="noopener" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-linecap="round"/></svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-logo">COOPEFA</div>
+    <div>© 2026 COOPEFA · El Soberbio, Misiones, Argentina</div>
+    <div><a href="#inicio">Volver arriba ↑</a></div>
+  </footer>
+
+  <script>
+    // Navbar shadow al hacer scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Menú hamburguesa (móvil)
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Animación de revelado al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Lightbox galería
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      if (!img) return;
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
